@@ -1,4 +1,4 @@
-# QA — Agent checklist (wsl-arch)
+# QA: Agent checklist (wsl-arch)
 
 Anti false-victory: record **evidence** (real command output), not intent.
 Run from Windows PowerShell; `$env:WSL_UTF8=1` keeps wsl.exe output readable.

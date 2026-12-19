@@ -1,5 +1,5 @@
 {
-  description = "Qimono WSL Arch (aarch64-linux) dev shell: Flutter + Android SDK + babashka";
+  description = "Qimono (TM) WSL Arch (aarch64-linux) dev shell: Flutter + Android SDK + babashka";
 
   # Channel tarball (lockable: flake.lock records the immutable URL + narHash);
   # avoids the anonymous GitHub API rate limit that github: inputs hit.

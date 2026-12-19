@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 04-box64-binfmt.sh — let the aarch64 box exec x86_64 ELF via box64 (root).
+# 04-box64-binfmt.sh: let the aarch64 box exec x86_64 ELF via box64 (root).
 #
 #   wsl -d arch -u root --exec bash /mnt/c/.../wsl-arch/scripts/04-box64-binfmt.sh
 #

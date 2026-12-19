@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 02-guix.sh — GNU Guix (aarch64-linux) on the Arch WSL box (run as root).
+# 02-guix.sh: GNU Guix (aarch64-linux) on the Arch WSL box (run as root).
 #
 #   wsl -d arch -u root -- bash /mnt/c/.../wsl-arch/scripts/02-guix.sh
 #

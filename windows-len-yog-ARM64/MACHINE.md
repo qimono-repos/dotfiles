@@ -78,5 +78,5 @@ Get-ChildItem "$env:USERPROFILE\.rustup\toolchains" | Select-Object -ExpandPrope
 | WSL | 3.0.5, kernel 6.18.58.1, WSLg 1.0.79 |
 | Distro | `arch` = Arch Linux ARM aarch64, `%USERPROFILE%\WSL\arch\ext4.vhdx` |
 | Guix / Nix | Guix 1.5.0 (pulled, locked) · Nix 2.36.1 multi-user |
-| Java (box only) | Guix `openjdk@25` 25.0.2 — Windows JBR untouched |
+| Java (box only) | Guix `openjdk@25` 25.0.2; Windows JBR untouched |
 | Pack | [`wsl-arch/`](wsl-arch/README.md) |

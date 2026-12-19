@@ -1,4 +1,4 @@
-# wsl-arch — WSL2 Arch Linux ARM dev box on the Snapdragon Yoga
+# wsl-arch: WSL2 Arch Linux ARM dev box on the Snapdragon Yoga
 
 **WSL-first** dev environment for this computer (Lenovo Yoga Slim 7 14Q8X9,
 Snapdragon X Elite, ARM64, host "Yin"). Added 2026-12-19.
@@ -10,7 +10,7 @@ stays **frozen** and is never used by the box.
 
 | Field | Value |
 |-------|-------|
-| Distro | `arch` — **Arch Linux ARM** aarch64 rootfs (`wsl --import`; the official Arch WSL image is x86_64-only) |
+| Distro | `arch`: **Arch Linux ARM** aarch64 rootfs (`wsl --import`; the official Arch WSL image is x86_64-only) |
 | WSL | 2 (WSL 3.0.5, kernel 6.18), `.wslconfig` from [`wslconfig`](wslconfig) (10 GB cap), systemd on, user `qi` (passwordless sudo, root locked) |
 | Sealed | `appendWindowsPath=false`: no Windows java/flutter/adb leaks in |
 | pacman | base system only (like apt on the Ubuntu packs) |

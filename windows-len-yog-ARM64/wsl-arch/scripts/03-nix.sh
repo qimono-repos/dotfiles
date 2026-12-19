@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 03-nix.sh — multi-user Nix (aarch64-linux) on the Arch WSL box (run as root).
+# 03-nix.sh: multi-user Nix (aarch64-linux) on the Arch WSL box (run as root).
 #
 #   wsl -d arch -u root --exec bash /mnt/c/.../wsl-arch/scripts/03-nix.sh
 #

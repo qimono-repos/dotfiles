@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 05-dev-profile.sh — user-level dev environment (run as the dev user, NOT root).
+# 05-dev-profile.sh: user-level dev environment (run as the dev user, NOT root).
 #
 #   wsl -d arch --exec bash /mnt/c/.../wsl-arch/scripts/05-dev-profile.sh
 #

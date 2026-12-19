@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 01-base.sh — first boot of the Arch Linux ARM WSL distro (run as root).
+# 01-base.sh: first boot of the Arch Linux ARM WSL distro (run as root).
 #
 #   wsl -d arch -u root -- bash /mnt/c/.../wsl-arch/scripts/01-base.sh [user]
 #

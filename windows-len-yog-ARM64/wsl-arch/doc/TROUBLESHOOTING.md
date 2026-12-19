@@ -1,4 +1,4 @@
-# wsl-arch — troubleshooting (real failures hit 2026-12-19)
+# wsl-arch: troubleshooting (real failures hit 2026-12-19)
 
 ## No network after enabling systemd (`Could not resolve host`)
 

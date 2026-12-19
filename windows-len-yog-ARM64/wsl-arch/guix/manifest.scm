@@ -8,7 +8,7 @@
 
 (specifications->manifest
  (list
-  ;; Java — fleet policy: major 25 (ubuntu/README_JAVA_FOR_MOBILE.md).
+  ;; Java, fleet policy: major 25 (ubuntu/README_JAVA_FOR_MOBILE.md).
   ;; Mirrors the frozen Windows reference JBR 25.0.3 by major version.
   "openjdk@25:jdk"
 
