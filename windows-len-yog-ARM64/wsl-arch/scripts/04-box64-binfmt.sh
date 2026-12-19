@@ -19,7 +19,7 @@ profile=/nix/var/nix/profiles/qimono-box64
 
 # Copy the flake out of /mnt/c so root (not owner of the repo) can evaluate it.
 tmp="$(mktemp -d)"; cp "$here/nix/flake.nix" "$here/nix/flake.lock" "$tmp/"
-"$nix" build --profile "$profile" "path:$tmp#box64"
+"$nix" build --no-link --profile "$profile" "path:$tmp#box64"
 rm -rf "$tmp"
 "$profile/bin/box64" --version
 

@@ -43,11 +43,16 @@ if ($existing -and -not $Force) {
     curl.exe -fsSL -o $f "$base/$f"; if ($LASTEXITCODE) { throw "download $f failed" }
   }
   # Signature check with Git for Windows' gpg in a throwaway keyring.
+  # That gpg is an MSYS program: give it a RELATIVE --homedir (a Windows
+  # C:\... path is mangled and the key import silently fails).
   $gpg = Join-Path (Split-Path (Get-Command git).Source) '..\usr\bin\gpg.exe'
-  $gh = Join-Path $env:TEMP "alarm-gpg-$(Get-Random)"; New-Item -ItemType Directory $gh | Out-Null
+  $gh = "gnupg-verify-$(Get-Random)"; New-Item -ItemType Directory $gh | Out-Null
   & $gpg --homedir $gh --batch --keyserver hkps://keyserver.ubuntu.com --recv-keys $alarmKey
+  if ($LASTEXITCODE) { throw 'could not fetch the Arch Linux ARM signing key' }
   & $gpg --homedir $gh --batch --verify "$tar.sig" $tar
   if ($LASTEXITCODE) { throw 'rootfs signature check FAILED' }
+  # Stop only the agents of this throwaway keyring, then delete it.
+  & (Join-Path (Split-Path $gpg) 'gpgconf.exe') --homedir $gh --kill all
   Remove-Item -Recurse -Force $gh
   Pop-Location
   wsl.exe --import $Distro $InstallDir (Join-Path $DownloadDir $tar) --version 2
