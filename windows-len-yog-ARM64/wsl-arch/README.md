@@ -17,6 +17,7 @@ stays **frozen** and is never used by the box.
 | Guix (rank 1) | 1.5.0 + `guix pull` pinned by [`guix/channels-lock.scm`](guix/channels-lock.scm); profile [`guix/manifest.scm`](guix/manifest.scm): OpenJDK 25.0.2, Clojure 1.12.6 + CLI |
 | Nix (rank 5, escape hatch) | multi-user 2.36, flakes; [`nix/flake.nix`](nix/flake.nix) + `flake.lock`: Flutter 3.50.3 (Dart 3.14.3), Android SDK 36 + NDK 28.2, native adb, babashka 1.13, box64, Chromium |
 | Shell + editors | zsh (pacman, login shell), Oh My Posh Catppuccin (Nix `shell-tools`), LazyVim on Guix Neovim, Evil Emacs (Guix); dotfiles via stow from [`stow-source/`](stow-source/), adapted from `windows11-amd64-yoga/wsl/stow-source` |
+| JavaScript | Bun (pacman; Guix has no bun), no Node.js. Qwen Code CLI on Bun (`scripts/07-qwen.sh`) |
 | x86_64 shim | `box64` via `binfmt_misc` (Google ships Linux Android SDK binaries for x86_64 only) |
 
 ## Rebuild from zero (reproducible)
@@ -40,6 +41,15 @@ It downloads and **GPG-verifies** the ALARM rootfs, imports it, then runs:
 | `scripts/03-nix.sh` | root | upstream multi-user Nix installer, flakes on |
 | `scripts/04-box64-binfmt.sh` | root | box64 from the flake lock → `/nix/var/nix/profiles/qimono-box64`, `/etc/binfmt.d` rule |
 | `scripts/05-dev-profile.sh` | qi | `guix pull -C channels-lock.scm`, `guix package -m manifest.scm`, GC-rooted devShell + `shell-tools`, stow `shell nvim emacs`, LazyVim plugins from `lazy-lock.json` |
+| `scripts/06-bun.sh` | root | Bun from pacman (Guix has no `bun`): the box's only JavaScript runtime, no Node |
+| `scripts/07-qwen.sh` | qi | Qwen Code (`@qwen-code/qwen-code`, pinned) via `bun add -g`, launcher `~/.local/bin/qwen` runs it with bun |
+
+Inside a box that already exists, run the same steps from Linux:
+
+```bash
+bash scripts/bootstrap.sh          # 01..07, root steps through sudo
+bash scripts/bootstrap.sh 06 07    # only Bun + Qwen Code
+```
 
 ## Daily use
 
@@ -52,6 +62,7 @@ clojure -M -e '(println (clojure-version))'
 bb -e '(+ 1 2)'      # babashka (inside qdev)
 nvim                 # LazyVim  (alias vi)
 emacs -nw            # Evil Emacs (alias e)
+qwen                 # Qwen Code on Bun (update: QWEN_VERSION=x.y.z scripts/07-qwen.sh)
 ```
 
 Shell config is zsh only: `~/.zshrc` sources `~/.zshrc.d/*.zsh` (stow links

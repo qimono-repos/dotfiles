@@ -10,6 +10,9 @@
     03-nix.sh           multi-user Nix + flakes
     04-box64-binfmt.sh  x86_64 ELF -> box64 (Android SDK binaries)
     05-dev-profile.sh   (as user) guix time-machine manifest + nix devShell warmup
+    06-bun.sh           Bun runtime (pacman: Guix has no bun)
+    07-qwen.sh          (as user) Qwen Code CLI on Bun
+  Inside an existing box, scripts/bootstrap.sh runs the same steps.
   No admin needed (WSL 2 is already enabled on this machine).
 
 .EXAMPLE
@@ -82,4 +85,6 @@ Invoke-Box 02-guix.sh
 Invoke-Box 03-nix.sh
 Invoke-Box 04-box64-binfmt.sh
 Invoke-Box 05-dev-profile.sh -AsUser
+Invoke-Box 06-bun.sh
+Invoke-Box 07-qwen.sh -AsUser
 Write-Host "Done. Enter: wsl -d $Distro   then: qdev   (see README.md)" -ForegroundColor Green

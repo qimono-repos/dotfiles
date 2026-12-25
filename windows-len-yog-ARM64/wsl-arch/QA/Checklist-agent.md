@@ -29,6 +29,12 @@ Run from Windows PowerShell; `$env:WSL_UTF8=1` keeps wsl.exe output readable.
 - [ ] `cat /proc/sys/fs/binfmt_misc/x86_64` → enabled, interpreter `/nix/var/nix/profiles/qimono-box64/bin/box64`
 - [ ] `qdev -c bash -c '$ANDROID_HOME/build-tools/36.0.0/aapt2 version'` (x86_64 via box64)
 
+## Bun + Qwen Code
+
+- [ ] `command -v node` → nothing (Bun is the only JS runtime)
+- [ ] `bun --version` → pacman build (`pacman -Q bun`)
+- [ ] `command -v qwen` → `~/.local/bin/qwen`; `qwen --version` == `QWEN_VERSION` in `scripts/07-qwen.sh`
+
 ## Flutter targets (in ~/src, not /mnt/c)
 
 - [ ] `flutter create hello_qi && cd hello_qi`
