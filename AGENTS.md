@@ -1,3 +1,7 @@
+> **STOP: wrong branch.** Work moved to `trunk` on 2026-12-26 and this copy (`main`) is frozen.
+> Run `git fetch origin trunk:refs/remotes/origin/trunk && git switch -c trunk --track origin/trunk`,
+> or read <https://github.com/qimono-repos/dotfiles/tree/trunk>. Do not commit here.
+
 > **NOTE FOR ALL LLM AGENTS READING THIS: APPLY THE ALWAYS COMMIT, ALWAYS PUSH RULE.**
 >
 > **Uncommitted work is work not done.** Every change you make in this repository MUST be
