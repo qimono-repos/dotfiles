@@ -13,9 +13,9 @@
 > exceptions are an explicit user instruction not to commit, or a change that would commit a
 > secret. "Always commit, always push" is the default and the expectation.
 
-> **Branch: `trunk`.** All work happens on `trunk` since 2026-12-26. `main` is a frozen
-> legacy copy: do not read it, commit to it or link to it. A clone made before that date
-> moves over with `git fetch origin && git switch trunk && git remote set-head origin -a`.
+> **BREAKING: `trunk` is the only branch.** Since 2026-12-26 `main` is dead and will be deleted.
+> Do not read it, commit to it or link to it. A clone made before that date moves over with
+> `git fetch origin && git switch trunk && git remote set-head origin -a`.
 
 # Agents
 
