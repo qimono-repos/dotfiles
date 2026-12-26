@@ -12,7 +12,7 @@ Read `README.md` + this file before mutating the host.
 - [x] Do not commit `~/.secrets/`
 - [x] `setup-jupyter-auth.sh` is **human** (getpass) — do not fake a hash
 - [x] After host changes: update `$HOME/LOCAL_MACHINE.md` Expected vs Actual
-- [x] Commit on `dotfiles` `main`; do not push unless asked
+- [x] Commit on `dotfiles` `trunk`; do not push unless asked
 
 ## Must not (day-1)
 
