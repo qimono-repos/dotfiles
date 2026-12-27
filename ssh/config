@@ -3,7 +3,7 @@
 
 # Hostinger VPS — srv2031295.hstgr.cloud / qimono.online (Ubuntu 26.10).
 # PQ-only key exchange (fleet rule: fail fast, no classical fallback).
-Host gvaturo
+Host GVATTURO
     HostName 179.236.239.149
     User root
     KexAlgorithms mlkem768x25519-sha256
