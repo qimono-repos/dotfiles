@@ -1,14 +1,16 @@
-IdentityFile /root/.ssh/id_ed_vir_and
+# Qimono fleet SSH client config (source of truth: dotfiles/ssh/config).
+# Install on a machine: cp to ~/.ssh/config (or symlink) and chmod 600.
 
-Host sat-lino
-     HostName 172.236.61.24
-     User root
+# Hostinger VPS — srv2031295.hstgr.cloud / qimono.online (Ubuntu 26.10).
+# PQ-only key exchange (fleet rule: fail fast, no classical fallback).
+Host gvaturo
+    HostName 179.236.239.149
+    User root
+    KexAlgorithms mlkem768x25519-sha256
 
-Host sat-host
-     HostName 147.93.118.174
-     User root
-
-Host sat-digi
-     HostName 134.122.98.12
-     User root
-
+# AWS VPS (kvaturo) — created Oct 2026 timeframe. Fill in HostName/User/IdentityFile.
+# Host kvaturo
+#     HostName <aws-public-ip-or-hostname>
+#     User <admin-user>
+#     IdentityFile ~/.ssh/<key-for-aws>
+#     KexAlgorithms mlkem768x25519-sha256
