@@ -91,6 +91,7 @@ OpenCode config merging remains separate.
 - `scripts/install-github-cli.sh`: installs GitHub CLI from the Guix-managed VPS profile.
 - `scripts/install-emacs-evil.sh`: installs the packaged Evil mode for the existing Emacs.
 - `scripts/install-code-server.sh`: checksum-verified, password-protected code-server on loopback, with SSH-tunnel access.
+- `scripts/install-ai-clis.sh`: installs/updates the official Claude Code and Grok CLI native binaries (no Node; rerun to update). Auth is interactive (`claude` then login; `grok` browser sign-in, or `XAI_API_KEY` for headless).
 - `scripts/install-quantum-python.sh`: creates the repo-owned Python 3.12 quantum workspace and registers the Qiskit tests.
 - `scripts/bb-smoke.clj`: tiny Babashka smoke task.
 - `scripts/deploy-porketo-api.sh`: build and deploy the adjacent Porketo Ktor API as a loopback-only systemd service.
