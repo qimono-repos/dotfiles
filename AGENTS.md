@@ -87,6 +87,13 @@ missing post-quantum support is an error. Fleet settings:
 [`fleet/FAIL-FAST-PQ.md`](fleet/FAIL-FAST-PQ.md). Release key custody:
 [`SD-KEY-HOLDER-README.md`](SD-KEY-HOLDER-README.md).
 
+## New repositories
+
+Never create a repository by hand or in the browser. Use
+[`scripts/new-repo/`](scripts/new-repo/README.md): it creates the repository on
+`trunk` and checks that GitHub agrees. On a new machine, run it once with
+`--setup`, so every `git init` starts on `trunk`.
+
 ## Large archives
 
 `*.tar.gz`, `*.zip`, and `*.apk` are Git LFS, not ordinary Git blobs. Do not
