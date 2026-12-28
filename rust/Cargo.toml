@@ -1,0 +1,21 @@
+# Small Rust utilities for the fleet, by Qimono (TM).
+# Rust because: they touch raw disks and the security of every push, they run on
+# Linux, macOS and Windows, and one binary needs no runtime (FUNDAMENTO P1).
+# No dependencies, on purpose: there is nothing else to audit.
+
+[workspace]
+resolver = "2"
+members = ["card-check", "git-pq-check"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "AGPL-3.0-or-later"
+authors = ["Albert Gruning", "Qimono (TM)"]
+repository = "https://github.com/qimono-repos/dotfiles"
+rust-version = "1.85"
+publish = false
+
+[workspace.lints.rust]
+missing_docs = "warn"
+unsafe_code = "forbid"

@@ -41,6 +41,9 @@ options:
 DEVICE examples: /dev/mmcblk0, /dev/sda. If omitted, the SD card is
 auto-detected (device/type == SD, or a removable sd* disk).
 
+WARNING: measuring overwrites blocks of the card and does not restore them.
+To measure and keep the data, use rust/card-check (rust/README.md).
+
 NOTE: the real-capacity estimate is a fast write/read-back probe. For the
 authoritative measurement run 'sudo f3probe /dev/<card>'.
 EOF

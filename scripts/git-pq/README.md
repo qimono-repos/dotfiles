@@ -8,6 +8,8 @@ forbidden. Zero fallback, fail fast.
 | Windows | `pwsh -ExecutionPolicy Bypass -File scripts\git-pq\git-quantum-ready.ps1` |
 | macOS, Linux | `bash scripts/git-pq/git-quantum-ready.sh` |
 
+To look without changing anything, on any system: [`git-pq-check`](../../rust/README.md).
+
 Add `-CheckOnly` / `--check-only` to verify without installing or changing
 anything.
 
