@@ -1,0 +1,49 @@
+name: Rust utilities
+
+on:
+  push:
+    branches: [trunk]
+    paths: ['rust/**', 'scripts/git-pq/**', '.github/workflows/rust.yml']
+  pull_request:
+    paths: ['rust/**', 'scripts/git-pq/**', '.github/workflows/rust.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+        working-directory: rust
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          rustup toolchain install stable --profile minimal --component clippy,rustfmt
+          rustup default stable
+      - run: cargo fmt --all --check
+      - run: cargo clippy --all-targets --locked -- -D warnings
+      - run: cargo test --locked
+      - run: RUSTDOCFLAGS="-D warnings" cargo doc --no-deps --locked
+      - name: The demo card is counterfeit (exit code 1)
+        run: |
+          code=0; cargo run -q --locked -p card-check -- --demo || code=$?
+          test "$code" = 1
+      - name: Show what git-pq-check says about this runner
+        run: cargo run -q --locked -p git-pq-check -- --offline || true
+      - name: A real disk device keeps its data
+        if: runner.os == 'Linux'
+        run: |
+          truncate -s 100M card.img
+          head -c 9000000 /dev/urandom | dd of=card.img conv=notrunc status=none
+          before=$(sha256sum < card.img)
+          cargo build -q --locked -p card-check
+          disk=$(sudo losetup -f --show card.img)
+          sudo target/debug/card-check --yes "$disk"
+          sudo losetup -d "$disk"
+          test "$before" = "$(sha256sum < card.img)"

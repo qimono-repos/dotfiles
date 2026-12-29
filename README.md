@@ -42,6 +42,10 @@ One folder per computer, matching the Ubuntu pack for the other OS on that chass
 
 The machine chart for agents is [`AGENTS.md`](./AGENTS.md). The suffix `ARM64` or `AMD64` is the computer. The prefix `ubuntu-` or `windows-` is which OS is booted.
 
+## Rust utilities
+
+[`rust/`](./rust/): `card-check` finds the real size of an SD card, `git-pq-check` checks that Git is post-quantum only.
+
 ## Continuity journal (P3–P5)
 
 | File | Purpose |
