@@ -6,6 +6,7 @@
   ;; Daily CLI and dotfiles
   "git"
   "neovim"
+  "emacs"
   "ripgrep"
   "fd"
   "fzf"
@@ -15,18 +16,26 @@
   "yq"
   "tmux"
   "stow"
-  ;; Lightweight Clojure scripting / REPL runtime
+  "zsh"
+  ;; Clojure + JVM (babashka for scripts, clojure/clojure-tools for full dev)
   "babashka"
+  "clojure"
+  "clojure-tools"
+  "openjdk"
   ;; GitHub workflow CLI
   "github-cli"
+  ;; Python (Guix owns python/uv; qiskit lives in the uv-managed quantum-workspace)
+  "python@3.12"
+  "uv"
   ;; Build and application tooling
   "gradle"
-  "uv"
   "pkg-config"
   "openssl"
   "zlib"
   "make"
   "gcc-toolchain"
+  ;; Second package manager (Nix) — escape hatch, installed/owned by Guix
+  "nix"
   ;; Useful inspection / archive tools
   "file"
   "unzip"
