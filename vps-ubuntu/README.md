@@ -92,6 +92,7 @@ OpenCode config merging remains separate.
 - `scripts/install-emacs-evil.sh`: installs the packaged Evil mode for the existing Emacs.
 - `scripts/install-code-server.sh`: checksum-verified, password-protected code-server on loopback, with SSH-tunnel access.
 - `scripts/install-ai-clis.sh`: installs/updates the official Claude Code and Grok CLI native binaries (no Node; rerun to update). Auth is interactive (`claude` then login; `grok` browser sign-in, or `XAI_API_KEY` for headless).
+- `scripts/install-nix.sh`: installs the multi-user Nix daemon (rank-2 package manager / escape hatch); the `nix` client comes from the Guix manifest. `scripts/install-flutter.sh` installs Flutter through Nix (`nixpkgs#flutter`), since Guix has no Flutter package.
 - `scripts/install-quantum-python.sh`: creates the repo-owned Python 3.12 quantum workspace and registers the Qiskit tests.
 - `scripts/bb-smoke.clj`: tiny Babashka smoke task.
 - `scripts/deploy-porketo-api.sh`: build and deploy the adjacent Porketo Ktor API as a loopback-only systemd service.
@@ -104,6 +105,16 @@ OpenCode config merging remains separate.
 - `scripts/status.sh`: existing read-only Codex/OpenCode status report.
 
 ## Developer tools
+
+Package-manager order follows the 2027 fleet policy: **Guix first**, **Nix second**
+(escape hatch), then native (`apt`). The complete Guix profile owns `zsh`, `emacs`,
+`neovim`, `python@3.12`, `uv`, `openjdk` (25), `clojure` + `clojure-tools` + `babashka`,
+and the `nix` client. Nix (multi-user daemon, `scripts/install-nix.sh`) owns Flutter
+via `scripts/install-flutter.sh`; `30-nix.zsh` puts `~/.nix-profile/bin` on PATH.
+Qiskit/PennyLane/Q# stay in the uv-managed `quantum-workspace` (Python 3.12), not the
+global profile. `nvim` uses the fleet LazyVim starter (`stow-source/shell/.config/nvim`);
+first sync runs `nvim --headless "+Lazy! sync" +qa`. Emacs starts quietly with
+`early-init.el` + `init.el` (no startup/welcome popup) and loads Ubuntu's `elpa-evil`.
 
 The complete Guix profile includes Babashka for lightweight Clojure scripts,
 GitHub CLI, and `uv` for isolated Python workspaces. The Qiskit/PennyLane environment is

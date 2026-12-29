@@ -13,10 +13,13 @@
       auto-save-file-name-transforms `((".*" ,(expand-file-name "~/.cache/emacs/autosave/") t)))
 
 ;; Evil is installed from Ubuntu's elpa-evil package (see install-emacs-evil.sh).
-;; Load it when present; degrade gracefully when not.
-(let ((evil-pkg "/usr/share/emacs/site-lisp/elpa-src/evil-1.15.0"))
-  (when (file-directory-p evil-pkg)
-    (add-to-list 'load-path evil-pkg)))
+;; Detect the versioned elpa-src dir so Guix Emacs can load it too; degrade
+;; gracefully when Evil is not installed.
+(let ((evil-root "/usr/share/emacs/site-lisp/elpa-src"))
+  (when (file-directory-p evil-root)
+    (dolist (entry (directory-files evil-root t "^evil-[0-9]"))
+      (when (file-directory-p entry)
+        (add-to-list 'load-path entry)))))
 (require 'evil nil 'noerror)
 (when (fboundp 'evil-mode) (evil-mode 1))
 
