@@ -2,7 +2,8 @@
 
 Use this for every new Qimono (TM) repository. It makes the folder, the first
 commit and the GitHub repository, then checks that GitHub really opens it on
-`trunk`. If it does not, the script stops with an error.
+`trunk`, and that it deletes a branch once its pull request is merged. If either
+is not true, the script stops with an error.
 
 ## Once per machine
 
@@ -48,6 +49,7 @@ gh repo create qimono-repos/my-project --public
 git remote add origin git@github.com:qimono-repos/my-project.git
 git push -u origin trunk
 gh api repos/qimono-repos/my-project --jq .default_branch   # must say trunk
+gh repo edit qimono-repos/my-project --delete-branch-on-merge
 ```
 
 The branch you push first to an empty repository becomes its default. That is

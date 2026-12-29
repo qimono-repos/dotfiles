@@ -147,6 +147,10 @@ Options:
     (let [actual (default-branch slug)]
       (when-not (= branch actual)
         (die slug "opens on" actual "and not on" branch)))
+    ;; A merged branch has done its job: GitHub deletes it (FUNDAMENTO, all repositories).
+    (run "." "gh" "repo" "edit" slug "--delete-branch-on-merge")
+    (when-not (= "true" (run "." "gh" "api" (str "repos/" slug) "--jq" ".delete_branch_on_merge"))
+      (die slug "does not delete merged branches"))
     (println (str "Created https://github.com/" slug " with default branch " branch))))
 
 (defn -main [args]
