@@ -35,6 +35,11 @@ Run from Windows PowerShell; `$env:WSL_UTF8=1` keeps wsl.exe output readable.
 - [ ] `bun --version` → pacman build (`pacman -Q bun`)
 - [ ] `command -v qwen` → `~/.local/bin/qwen`; `qwen --version` == `QWEN_VERSION` in `scripts/07-qwen.sh`
 
+## OpenCode
+
+- [ ] `pacman -Q opencode` → installed; `command -v opencode` → a pacman path (`/usr/bin`, `/usr/sbin`), not `~/.bun/bin`
+- [ ] `opencode --version` runs
+
 ## Flutter targets (in ~/src, not /mnt/c)
 
 - [ ] `flutter create hello_qi && cd hello_qi`

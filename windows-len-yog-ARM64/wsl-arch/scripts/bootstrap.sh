@@ -3,7 +3,7 @@
 #
 #   bash <pack>/scripts/bootstrap.sh [--user NAME] [STEP...]
 #
-#   bash scripts/bootstrap.sh            # every step, 01..07, in order
+#   bash scripts/bootstrap.sh            # every step, 01..08, in order
 #   bash scripts/bootstrap.sh 06 07      # only Bun + Qwen Code
 #
 # The Linux-side twin of ../install-wsl-arch.ps1: that one creates the distro
@@ -19,6 +19,7 @@
 #   05-dev-profile.sh   user  pinned Guix profile, Nix devShell, stow, LazyVim
 #   06-bun.sh           root  Bun (pacman: Guix has no bun)
 #   07-qwen.sh          user  Qwen Code CLI on Bun
+#   08-opencode.sh      root  OpenCode CLI (pacman: Guix has no opencode)
 set -euo pipefail
 
 here="$(cd "$(dirname "$0")" && pwd)"
@@ -34,9 +35,9 @@ while (($#)); do
     *) echo "unknown argument: $1 (see --help)" >&2; exit 2 ;;
   esac
 done
-((${#steps[@]})) || steps=(01 02 03 04 05 06 07)
+((${#steps[@]})) || steps=(01 02 03 04 05 06 07 08)
 
-declare -A as=([01]=root [02]=root [03]=root [04]=root [05]=user [06]=root [07]=user)
+declare -A as=([01]=root [02]=root [03]=root [04]=root [05]=user [06]=root [07]=user [08]=root)
 
 as_root() {
   if [[ "$(id -u)" -eq 0 ]]; then "$@"; else sudo "$@"; fi

@@ -12,6 +12,7 @@
     05-dev-profile.sh   (as user) guix time-machine manifest + nix devShell warmup
     06-bun.sh           Bun runtime (pacman: Guix has no bun)
     07-qwen.sh          (as user) Qwen Code CLI on Bun
+    08-opencode.sh      (as root) OpenCode CLI from pacman
   Inside an existing box, scripts/bootstrap.sh runs the same steps.
   No admin needed (WSL 2 is already enabled on this machine).
 
@@ -87,4 +88,5 @@ Invoke-Box 04-box64-binfmt.sh
 Invoke-Box 05-dev-profile.sh -AsUser
 Invoke-Box 06-bun.sh
 Invoke-Box 07-qwen.sh -AsUser
+Invoke-Box 08-opencode.sh
 Write-Host "Done. Enter: wsl -d $Distro   then: qdev   (see README.md)" -ForegroundColor Green

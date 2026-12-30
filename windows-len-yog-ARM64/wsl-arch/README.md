@@ -43,12 +43,14 @@ It downloads and **GPG-verifies** the ALARM rootfs, imports it, then runs:
 | `scripts/05-dev-profile.sh` | qi | `guix pull -C channels-lock.scm`, `guix package -m manifest.scm`, GC-rooted devShell + `shell-tools`, stow `shell nvim emacs`, LazyVim plugins from `lazy-lock.json` |
 | `scripts/06-bun.sh` | root | Bun from pacman (Guix has no `bun`): the box's only JavaScript runtime, no Node |
 | `scripts/07-qwen.sh` | qi | Qwen Code (`@qwen-code/qwen-code`, pinned) via `bun add -g`, launcher `~/.local/bin/qwen` runs it with bun |
+| `scripts/08-opencode.sh` | root | OpenCode CLI from pacman (Guix has no `opencode`) |
 
 Inside a box that already exists, run the same steps from Linux:
 
 ```bash
-bash scripts/bootstrap.sh          # 01..07, root steps through sudo
+bash scripts/bootstrap.sh          # 01..08, root steps through sudo
 bash scripts/bootstrap.sh 06 07    # only Bun + Qwen Code
+bash scripts/bootstrap.sh 08       # only OpenCode
 ```
 
 ## Daily use
@@ -63,6 +65,7 @@ bb -e '(+ 1 2)'      # babashka (inside qdev)
 nvim                 # LazyVim  (alias vi)
 emacs -nw            # Evil Emacs (alias e)
 qwen                 # Qwen Code on Bun (update: QWEN_VERSION=x.y.z scripts/07-qwen.sh)
+opencode             # OpenCode (update: sudo pacman -Syu)
 ```
 
 Shell config is zsh only: `~/.zshrc` sources `~/.zshrc.d/*.zsh` (stow links
